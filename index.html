@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACID Properties Demo - Banking System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>🏦 ACID Properties Demo</h1>
+      <p class="subtitle">Interactive Banking System Demonstration</p>
+    </header>
+
+    <!-- Accounts Overview -->
+    <section class="accounts-section">
+      <div class="section-header">
+        <h2>💳 Bank Accounts</h2>
+        <button class="btn btn-secondary" onclick="resetAccounts()">🔄 Reset Accounts</button>
+      </div>
+      <div id="accounts-grid" class="accounts-grid">
+        <!-- Accounts will be loaded here -->
+      </div>
+    </section>
+
+    <!-- ACID Demos Carousel -->
+    <div class="acid-carousel">
+      <div class="carousel-track-wrapper">
+        <div class="carousel-track">
+      <!-- ATOMICITY -->
+      <section class="acid-card atomicity">
+        <div class="card-header">
+          <span class="acid-badge">A</span>
+          <h2>Atomicity</h2>
+        </div>
+        <p class="description">All-or-nothing transactions. Either the entire transaction succeeds, or it completely fails with no partial changes.</p>
+        
+        <div class="demo-box">
+          <h3>💸 Bank Transfer Demo</h3>
+          <div class="form-group">
+            <label>From Account:</label>
+            <select id="atomic-from">
+              <option value="">Loading accounts...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>To Account:</label>
+            <select id="atomic-to">
+              <option value="">Loading accounts...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount:</label>
+            <input type="number" id="atomic-amount" value="100" min="1">
+          </div>
+          <div class="button-group">
+            <button class="btn btn-success" onclick="atomicTransfer()">
+              ✅ Atomic Transfer
+            </button>
+            <button class="btn btn-danger" onclick="nonAtomicTransfer()">
+              ❌ Non-Atomic (Fail)
+            </button>
+          </div>
+        </div>
+        <div id="atomicity-result" class="result-box"></div>
+      </section>
+
+      <!-- CONSISTENCY -->
+      <section class="acid-card consistency">
+        <div class="card-header">
+          <span class="acid-badge">C</span>
+          <h2>Consistency</h2>
+        </div>
+        <p class="description">Database constraints are always enforced. A transaction cannot break the rules (e.g., no negative balances).</p>
+        
+        <div class="demo-box">
+          <h3>⚠️ Constraint Violation Demo</h3>
+          <div class="form-group">
+            <label>Withdraw From:</label>
+            <select id="consistency-account">
+              <option value="">Loading accounts...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount (try more than balance):</label>
+            <input type="number" id="consistency-amount" value="99999" min="1">
+          </div>
+          <button class="btn btn-warning" onclick="testConsistency()">
+            🧪 Test Withdrawal
+          </button>
+        </div>
+        <div id="consistency-result" class="result-box"></div>
+      </section>
+
+      <!-- ISOLATION -->
+      <section class="acid-card isolation">
+        <div class="card-header">
+          <span class="acid-badge">I</span>
+          <h2>Isolation</h2>
+        </div>
+        <p class="description">Concurrent transactions don't interfere with each other. Each sees a consistent database state.</p>
+        
+        <div class="demo-box">
+          <h3>🔄 Concurrent Transactions Demo</h3>
+          <div class="form-group">
+            <label>Target Account:</label>
+            <select id="isolation-account">
+              <option value="">Loading accounts...</option>
+            </select>
+          </div>
+          <p class="hint">This will run 2 concurrent transactions that both try to add $50 to the same account. With proper isolation, the final result should be +$100.</p>
+          <button class="btn btn-primary" onclick="testIsolation()">
+            🚀 Run Concurrent Transactions
+          </button>
+        </div>
+        <div id="isolation-result" class="result-box"></div>
+      </section>
+
+      <!-- DURABILITY -->
+      <section class="acid-card durability">
+        <div class="card-header">
+          <span class="acid-badge">D</span>
+          <h2>Durability</h2>
+        </div>
+        <p class="description">Once a transaction is committed, it survives any subsequent system failure. Data is permanently saved.</p>
+        
+        <div class="demo-box">
+          <h3>💾 Data Persistence Demo</h3>
+          <div id="server-info" class="server-info">
+            Loading server info...
+          </div>
+          <div id="transaction-log" class="transaction-log">
+            <h4>📋 Transaction Log (Persisted)</h4>
+            <div id="log-entries">Loading...</div>
+          </div>
+          <button class="btn btn-secondary" onclick="refreshDurability()">
+            🔄 Refresh Data
+          </button>
+          <p class="hint">Even if the server restarts, all committed transactions and balances remain intact because they are saved to the MySQL database.</p>
+        </div>
+      </section>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="btn btn-secondary" id="carousel-prev" aria-label="Previous">◀</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <button class="btn btn-secondary" id="carousel-next" aria-label="Next">▶</button>
+      </div>
+    </div>
+
+    <!-- Steps Log -->
+    <section class="log-section">
+      <h2>📜 Transaction Steps Log</h2>
+      <div id="steps-log" class="steps-log">
+        <p class="placeholder">Run a demo to see detailed transaction steps here...</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
